@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1eee6"><title>Collage editor</title></head><body>
+<nav class="workspace-bar" aria-label="Editor workspaces"><div class="workspace-tabs" role="tablist" aria-label="Workspaces">
+<button id="tab-editor" role="tab" aria-controls="panel-world" aria-selected="true">Editor</button>
+<button id="tab-motions" role="tab" aria-controls="panel-motions" aria-selected="false">Motions</button>
+</div><button id="editor-play" aria-pressed="false">▶ Play</button><span id="workspace-status" role="status" aria-live="polite"></span></nav>
+<section class="workspace-panel" id="panel-stage" role="tabpanel" aria-label="Play view"></section>
+<section class="workspace-panel" id="panel-world" role="tabpanel" aria-labelledby="tab-editor" hidden></section>
+<section class="workspace-panel" id="panel-motions" role="tabpanel" aria-labelledby="tab-motions" hidden></section>
+<script type="module" src="/src/editor-shell.js"></script></body></html>

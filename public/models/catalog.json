@@ -1,0 +1,50 @@
+[
+  {
+    "id": "meshy",
+    "name": "Meshy",
+    "asset": "Meshy_AI_Meshy_Merged_Animations",
+    "url": "/models/meshy.glb",
+    "vertices": 42229,
+    "triangles": 65685,
+    "bones": 24,
+    "bytes": 7596764,
+    "includedAnimations": 3,
+    "source": "User-provided Meshy export"
+  },
+  {
+    "id": "eric",
+    "name": "Eric",
+    "asset": "rp_eric_rigged_001",
+    "url": "/models/eric.glb",
+    "vertices": 10353,
+    "triangles": 20539,
+    "bones": 88,
+    "unweightedVertices": 0,
+    "bytes": 2287256,
+    "includedAnimations": 0
+  },
+  {
+    "id": "carla",
+    "name": "Carla",
+    "asset": "rp_carla_rigged_001",
+    "url": "/models/carla.glb",
+    "vertices": 10067,
+    "triangles": 19984,
+    "bones": 88,
+    "unweightedVertices": 0,
+    "bytes": 2641372,
+    "includedAnimations": 0
+  },
+  {
+    "id": "claudia",
+    "name": "Claudia",
+    "asset": "rp_claudia_rigged_002",
+    "url": "/models/claudia.glb",
+    "vertices": 10820,
+    "triangles": 21489,
+    "bones": 88,
+    "unweightedVertices": 0,
+    "bytes": 2569040,
+    "includedAnimations": 0
+  }
+]

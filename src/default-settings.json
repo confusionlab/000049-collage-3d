@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "capture": {
+    "fps": 6,
+    "adaptive": false,
+    "minFps": 0.5,
+    "maxFps": 6,
+    "threshold": 0.12
+  },
+  "photo": {
+    "grain": 0.8,
+    "softness": 1.2,
+    "shutter": 0.28,
+    "fade": 0.7,
+    "margin": 3,
+    "marginVariation": 0.9,
+    "detail": 1,
+    "detailVariation": 0.08,
+    "edgeVariation": 1,
+    "marginTemporal": 0.63,
+    "detailTemporal": 0,
+    "edgeWidth": 0.5,
+    "edgeTemporal": 0.61,
+    "edgeResolution": 768,
+    "edgeMotion": 0,
+    "cutout": true,
+    "monochrome": false
+  },
+  "grade": {
+    "temperature": -0.14,
+    "tint": 0,
+    "exposure": -0.1,
+    "saturation": 0.81,
+    "contrast": 0.95,
+    "shadows": [
+      0,
+      0,
+      0
+    ],
+    "midtones": [
+      0.15,
+      -0.06,
+      -0.11
+    ],
+    "highlights": [
+      0,
+      0,
+      0
+    ]
+  },
+  "motion": {
+    "tempo": 1,
+    "breath": 0.65,
+    "gaze": 0.7,
+    "posture": 0.35,
+    "torsoFollow": 0.3,
+    "lookFrequency": 0.5,
+    "automatic": false,
+    "faceThreshold": 0.8
+  },
+  "camera": {
+    "zoom": 1.35,
+    "returnDuration": 1.7,
+    "returnEasing": "smooth"
+  },
+  "imperfections": {
+    "enabled": true,
+    "intensity": 0.35,
+    "frequency": 0.2,
+    "variation": 0.76,
+    "blend": "screen",
+    "dustIntensity": 0.72,
+    "smudgeIntensity": 0.35,
+    "hairIntensity": 1
+  }
+}
