@@ -13,15 +13,11 @@ npm install
 npm run dev -- --port 5186
 ```
 
-Open http://127.0.0.1:5186. The editor has three workspaces:
+Open http://127.0.0.1:5186. **Editor** opens in authoring mode; **Play** saves edits and starts the experience, and **Stop** returns to editing. **Motions** provides the capture library. The playing inspector separates Look, Motion, and Scene controls.
 
-- **Stage**: preview the composition. The right inspector separates **Look**, **Motion**, and **Scene** controls; pause, frame export, and Save defaults stay accessible below it.
-- **World**: arrange images and the character start point, with autosave to project files.
-- **Motions**: search, preview, trim, and blend captures. **Use in stage** applies the selected excerpt without resetting the Stage camera or visual settings.
+Objects have animations connected in a state machine: each animation is its own node, driven by variables and triggers. **Attrib → Edit animation** opens the shared Timeline / State machine dock below the stage. Dropdown pencils handle naming; item and right-click menus hold secondary actions. Auto key, Bézier paths, live testing, and Stage use the same runtime. See [Animations and the state machine](docs/object-behaviors.md).
 
-Workspace tabs retain the loaded documents, inspector values, selections, and undo history during the session. Hidden 3D previews suspend rendering. Unsaved state appears on the workspace tab; closing the editor warns before discarding unsaved changes. Alt+1/2/3 changes workspace, and Cmd/Ctrl+S in Stage saves defaults. The URL records the active workspace and selected capture for direct links.
-
-`npm run build` builds all workspaces; `npm run preview` serves the build locally. Standalone entry points remain available at `/stage.html`, `/editor.html`, and `/lab.html`.
+World edits autosave to project files. Play resets runtime behavior without changing the authored layout; hidden previews suspend rendering.
 
 ## Models
 

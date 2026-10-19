@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {DEFAULT_IMAGE_CUTOUT,imageSelectionMask} from '../src/image-cutout.js';
 import {validateWorld} from '../src/world-document.js';
+import {transformedObject} from '../src/object-behavior.js';
 import {boxSelection,copySelection,parseSelection,pasteSelection,moveSelection} from '../src/world-selection.js';
 
 const source=fs.readFileSync(new URL('../src/world-editor.js',import.meta.url),'utf8');
@@ -20,7 +21,7 @@ function harness({rotation=0,imageWidth=4,pixelsPerUnit=100,cutout}={}){
  const handlers=new Map(),timers=new Map(),elements=new Map();let nextTimer=0;
  const document={version:1,images:[image],attention:[],spawn:{x:0,z:0}},saved=[];
  const context=vm.createContext({
-  DEFAULT_IMAGE_CUTOUT,doc:document,selected:'photo',selectedFocus:null,
+  behaviorUI:{busy:false,pose:()=>null,pointerDown:()=>false,pointerMove:()=>false,pointerUp:()=>false,cancel(){}},transformedObject,DEFAULT_IMAGE_CUTOUT,doc:document,selected:'photo',selectedFocus:null,
   drag:null,polygonMask:null,maskPointer:null,maskAlt:false,maskTool:true,space:false,focusTool:false,spawnTool:false,boxTool:false,
   selectionIds:new Set(['photo']),boxSelection,copySelection,parseSelection,pasteSelection,moveSelection,clipboard:null,pasteCount:0,crypto:globalThis.crypto,previewFrame:0,displayedImage:()=>({naturalWidth:1000,naturalHeight:500}),imageHit:(_,u,v)=>u>=0&&u<=1&&v>=0&&v<=1,
   undo:[],redo:[],dirty:false,revision:0,saveTimer:null,cutoutEdit:null,
@@ -38,6 +39,7 @@ function harness({rotation=0,imageWidth=4,pixelsPerUnit=100,cutout}={}){
  context.item=()=>context.doc.images.find(layer=>layer.id===context.selected);
  context.focusItem=()=>context.doc.attention.find(point=>point.id===context.selectedFocus);
  vm.runInContext([
+  section('const shownObject=','function updateTransformFields(){'),
   section('function syncSelection(){','const label='),
   section('function hitTest(',"canvas.addEventListener('pointerdown'"),
   section('function commitCutoutEdit(){','function cancelCutoutEdit(){'),

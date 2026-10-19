@@ -67,7 +67,7 @@ export class AnalogCamera {
   constructor(renderer,scene,camera) {
     this.renderer=renderer;this.scene=scene;this.camera=camera;
     this.canvas=document.createElement('canvas');
-    this.canvas.setAttribute('aria-label','Animated analog photographic cutout');
+
     this.ctx=this.canvas.getContext('2d');
     this.settings={grain:.7,softness:.65,shutter:.48,fade:.7,margin:6,marginVariation:.33,detail:.83,detailVariation:.65,edgeVariation:.49,edgeWidth:2.2,edgeResolution:384,marginTemporal:.35,detailTemporal:.35,edgeTemporal:.35,cutout:true,monochrome:false};
     this.colorGrade=createColorGrade();

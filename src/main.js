@@ -1,3 +1,5 @@
+import {createAnimationInspector} from './animation-inspector.js';
+import {createAnimationAPI} from './animation-api.js';
 import {flatAttentionPosition} from './flat-attention.js';
 import {CameraReturn} from './camera-return.js';
 import {createPerformanceMonitor} from './performance-monitor.js';
@@ -64,12 +66,12 @@ photo.settings={...DEFAULT_SETTINGS.photo};
 photo.colorGrade=structuredClone(DEFAULT_SETTINGS.grade);
 const cadence = new CaptureCadence(6);
 renderer.domElement.className='world-layer';
-renderer.domElement.setAttribute('aria-hidden','true');
+
 photo.canvas.className='photo-layer';
 photo.worldSpace=true;
 const flatCanvas=document.createElement('canvas'),flatFigure=document.createElement('canvas');
 flatCanvas.className='world-layer';flatFigure.className='photo-layer';
-flatFigure.setAttribute('aria-label','Interactive flat collage');
+
 const flatWorld=flatMode?new FlatWorld(flatCanvas):null;
 const flatContext=flatMode?flatFigure.getContext('2d'):null;
 const inputCanvas=flatMode?flatFigure:photo.canvas;
@@ -119,6 +121,8 @@ const fill = new THREE.DirectionalLight('#d8e3ff', .65);
 fill.position.set(3, 2, -2);
 scene.add(fill);
 let paperWorld,privateEnvironment,privateFloor;
+window.collageAnimation=createAnimationAPI(()=> (flatMode?flatWorld:paperWorld)?.animationControllers()||[]);
+createAnimationInspector(document.querySelector('#inspector-scene'),window.collageAnimation);
 const worldReady=flatMode?(async()=>{
   privateFloor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:'#d8d1c2',roughness:1}));
   privateFloor.rotation.x=-Math.PI/2;privateFloor.position.y=-.008;privateFloor.receiveShadow=true;scene.add(privateFloor);
@@ -149,9 +153,9 @@ actor.add(chair);
 const loader = new GLTFLoader();
 let model, layers, skeleton, catalog, requested = 0, freeMovement = false;
 let selectedCapture,retargetBindPose=[],pendingWorkspaceCommand=null,motionRequest=0,motionLoadError='';
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = false;
 const play = document.querySelector('#play');
-function updatePlayLabel() { play.textContent = paused ? '▷ Resume motion' : 'Ⅱ Pause motion'; play.setAttribute('aria-pressed', String(paused)); }
+function updatePlayLabel() { play.textContent = paused ? '▷ Resume motion' : 'Ⅱ Pause motion'; play.setAttribute('data-active', String(paused)); }
 updatePlayLabel();
 
 function disposeModel(object) {
@@ -232,7 +236,7 @@ async function selectModel(id) {
     document.querySelectorAll('[data-model]').forEach(button => {
       const selected = button.dataset.model === id;
       button.classList.toggle('selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('data-active', String(selected));
     });
     loading.hidden = true;
     if(pendingWorkspaceCommand)applyWorkspaceMotion();
@@ -267,7 +271,7 @@ function updateMotionUI() {
   document.querySelector('#motion-status').textContent = motionLoadError||layers.status;
   document.querySelectorAll('[data-motion]').forEach(button=>{
     const selected=button.dataset.motion===layers.desired;
-    button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+    button.classList.toggle('selected',selected);button.setAttribute('data-active',String(selected));
   });
   for(const name of ['idle','walk','run','talk','sit']) {
     let weight=layers.motionWeights[name];
@@ -439,6 +443,7 @@ inputCanvas.addEventListener('pointerup',event=>{
   if(!start||start.button!==0||start.dragged||event.pointerId!==start.id||Math.hypot(event.clientX-start.x,event.clientY-start.y)>5||!layers)return;
   const rect=viewport.getBoundingClientRect();
   raycaster.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1),camera);
+  if(!paused&&(flatMode?flatWorld.interactAt(event.clientX-rect.left,event.clientY-rect.top,actor.position):paperWorld?.interactRay(raycaster,actor.position))){cadence.initial=true;return;}
   const point=flatMode?flatWorld.screenToWorld(event.clientX-rect.left,event.clientY-rect.top):raycaster.ray.intersectPlane(groundPlane,new THREE.Vector3());
   if(!point)return;
   // Resolve the destination in the view the user clicked before resetting it.
@@ -451,6 +456,10 @@ inputCanvas.addEventListener('pointerup',event=>{
     document.querySelector('#automatic').checked=false;
     cadence.initial=true;
   }
+});
+window.addEventListener('keydown',event=>{
+  if(event.code!=='KeyE'||event.repeat||paused||event.metaKey||event.ctrlKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable]'))return;
+  if(flatMode?flatWorld.interactNearest(actor.position):paperWorld?.interactNearest(actor.position)){event.preventDefault();cadence.initial=true;}
 });
 const heldAnchor=new THREE.Vector3(),heldProjection=new THREE.Vector3();let hasPhotograph=false,heldPixelsPerMeter=1;
 const performanceMonitor=createPerformanceMonitor();
@@ -623,7 +632,7 @@ document.querySelector('#browse-motions').addEventListener('click',()=>navigateW
 const inspectorTabs=[...document.querySelectorAll('[data-inspector]')];
 function selectInspector(key){
   for(const button of inspectorTabs){
-    const selected=button.dataset.inspector===key;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;
+    const selected=button.dataset.inspector===key;button.setAttribute('data-selected',String(selected));
     document.getElementById('inspector-'+button.dataset.inspector).hidden=!selected;
   }
 }
@@ -682,7 +691,7 @@ onWorkspaceCommand(async command=>{
   if(command?.type==='stop-play'){paused=true;updatePlayLabel();return;}
   if(command?.type==='restart-play'){
     paused=true;const world=await loadWorld();
-    await flatWorld?.setDocument(world);await paperWorld?.setDocument(world);syncAttentionTargets(world);
+    await flatWorld?.setDocument(world,{reset:true});await paperWorld?.setDocument(world,{reset:true});syncAttentionTargets(world);
     navigation.cancel();idleFacing.reset();freeMovement=false;actor.position.set(world.spawn.x,0,world.spawn.z);actor.rotation.set(0,0,0);
     layers?.setMotion('idle');layers?.ground.reset();
     if(layers){for(const action of Object.values(layers.motionActions||{}))action.time=0;layers.mixer.update(0);}

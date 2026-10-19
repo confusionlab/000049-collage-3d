@@ -26,7 +26,7 @@ function refreshMotionControls(){
  for(const id of ['play','timeline','trim-in','trim-out','save-favorite','use-collage','blend-target','speed','loop','in-place'])$('#'+id).disabled=blocked;
  $('#export-clip').disabled=blocked||!model;
  for(const id of ['blend','transition','fade'])$('#'+id).disabled=blocked||!second;
- stage.setAttribute('aria-busy',String(loadingPrimary));
+
 }
 refreshMotionControls();
 function restoreBind(){if(model&&bind){for(const [b,p,q] of bind){b.position.copy(p);b.quaternion.copy(q);}model.updateMatrixWorld(true);}}
@@ -35,7 +35,7 @@ async function acquire(entry,signal){if(cache.has(entry.id))return cache.get(ent
 function renderList(){const query=$('#search').value.toLowerCase().trim().split(/\s+/),source=$('#source').value,collection=$('#collection').value,category=$('#category').value;
  const filtered=entries.filter(e=>(!source||e.source===source)&&(!category||e.category===category)&&(collection!=='everyday'||e.featured)&&(collection!=='favorites'||favorites.has(e.id))&&query.every(q=>(e.name+' '+e.tags.join(' ')+' '+e.category).toLowerCase().includes(q)));
  $('#count').textContent=`${filtered.length} of ${entries.length} captures`;$('#clips').replaceChildren();
- for(const e of filtered){const b=document.createElement('button');b.className='clip'+(motion?.id===e.id?' selected':'');b.setAttribute('role','listitem');b.setAttribute('aria-label',e.name);b.setAttribute('aria-current',motion?.id===e.id?'true':'false');const title=document.createElement('strong');title.textContent=(favorites.has(e.id)?'★ ':'')+e.name;const meta=document.createElement('span');meta.textContent=`${e.source==='style'?'100STYLE':'Rohr'} · ${e.duration.toFixed(1)} sec · ${e.category}`;b.append(title,meta);b.addEventListener('click',()=>selectMotion(e));$('#clips').append(b);}
+ for(const e of filtered){const b=document.createElement('button');b.className='clip'+(motion?.id===e.id?' selected':'');const title=document.createElement('strong');title.textContent=(favorites.has(e.id)?'★ ':'')+e.name;const meta=document.createElement('span');meta.textContent=`${e.source==='style'?'100STYLE':'Rohr'} · ${e.duration.toFixed(1)} sec · ${e.category}`;b.append(title,meta);b.addEventListener('click',()=>selectMotion(e));$('#clips').append(b);}
  if(!filtered.length){const p=document.createElement('p');p.textContent='No captures match these filters.';$('#clips').append(p);}
 }
 function updateDetails(entry){$('#details').replaceChildren();const strong=document.createElement('strong');strong.textContent=entry.category+' · '+entry.duration.toFixed(1)+' sec · '+entry.travelMeters.toFixed(1)+' m captured travel';const p=document.createElement('p');p.textContent=entry.license.credit+' — '+entry.license.note;const trim=document.createElement('p');trim.textContent=`Prepared at 30 fps from ${entry.sourceFps} fps originals. Source interval ${entry.trim.start.toFixed(2)}–${entry.trim.end.toFixed(2)} seconds. ${entry.quality.review}. Retargeting is experimental; inspect feet and hands before production use.`;strong.title=trim.textContent;$('#details').append(strong,p);for(const raw of entry.originals){const a=document.createElement('a');a.href=raw.url;a.download='';a.textContent=raw.label+' ↓';$('#details').append(a);}const a=document.createElement('a');a.href=entry.sourceUrl;a.target='_blank';a.rel='noopener';a.textContent='Source & license ↗';$('#details').append(a);}

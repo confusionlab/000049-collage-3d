@@ -36,17 +36,17 @@
       "id": "5aaa4f09-d1b9-44a9-bcf8-b2c2884c63e0",
       "name": "bff05633bd82918f61bf0f4418a8292b",
       "src": "/worlds/images/fdf5fd71d71b06d1d7c4ba18a65f4b174c1a7724846e6a47c6a2561527116c80.jpg",
-      "x": 11.227618193828578,
-      "z": -2.762020468181266,
-      "width": 5.445044528390789,
+      "x": 11.17307461805305,
+      "z": -2.7611753783605932,
+      "width": 5.438462734406235,
       "rotation": 0
     },
     {
       "id": "park",
       "name": "Park",
       "src": "/images/park-collage-landscape.png",
-      "x": -1.807136334953507,
-      "z": -1.4809395689184632,
+      "x": -1.7953656330552419,
+      "z": 1.9594792102849938,
       "width": 6,
       "rotation": 0
     },
@@ -54,8 +54,8 @@
       "id": "f1a83489-6611-47c0-9822-fa7027b9ec12",
       "name": "5da6789cc56da38c31526a7c49a0ea8c",
       "src": "/worlds/images/c182f205591a395141ea0bcf9b71008e99f2500ac63cf8d3673dd571d0e359d6.jpg",
-      "x": 6.990190261997765,
-      "z": -5.391364174123556,
+      "x": 6.928946693333464,
+      "z": -5.422852383206563,
       "width": 3.0241161556007183,
       "rotation": 0,
       "cutout": {
@@ -2329,8 +2329,8 @@
       "id": "5b77a113-11cc-47c2-9630-020e6e1c82b4",
       "name": "bff05633bd82918f61bf0f4418a8292b",
       "src": "/worlds/images/fdf5fd71d71b06d1d7c4ba18a65f4b174c1a7724846e6a47c6a2561527116c80.jpg",
-      "x": 2.7928634702962736,
-      "z": -5.081649593830441,
+      "x": 2.817825158704524,
+      "z": -4.908305599484636,
       "width": 5.445044528390789,
       "rotation": 0
     },
@@ -2347,8 +2347,8 @@
       "id": "099ddeb1-ffa8-4795-8ec7-051507a7c05a",
       "name": "bff05633bd82918f61bf0f4418a8292b",
       "src": "/worlds/images/fdf5fd71d71b06d1d7c4ba18a65f4b174c1a7724846e6a47c6a2561527116c80.jpg",
-      "x": 11.252575759103667,
-      "z": -9.299662417799292,
+      "x": 11.174576677750302,
+      "z": -9.227037155975168,
       "width": 5.445044528390789,
       "rotation": 0
     },
@@ -5197,8 +5197,8 @@
       "id": "flying-crow-demo",
       "name": "Flying crow",
       "src": "/worlds/images/d4e690737cc0d3c5148da68f4cbaf46299c6aecf61a8a897e66c8ef12cf374e4.png",
-      "x": 2.5916357742282305,
-      "z": -3.7844942798706516,
+      "x": -9.372488144325159,
+      "z": -4.662388887275904,
       "width": 2.5,
       "rotation": 0,
       "states": [
@@ -5291,8 +5291,1658 @@
             "type": "proximity",
             "radius": 3.5
           }
+        },
+        {
+          "id": "8c1b2839-242c-4498-932d-225883f914c6",
+          "name": "State 2",
+          "media": {
+            "type": "image",
+            "src": "/worlds/images/d4e690737cc0d3c5148da68f4cbaf46299c6aecf61a8a897e66c8ef12cf374e4.png"
+          },
+          "trigger": {
+            "type": "proximity",
+            "radius": 5
+          }
         }
       ],
+      "behavior": {
+        "version": 2,
+        "enabled": true,
+        "initial": "default",
+        "clips": [
+          {
+            "id": "7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "name": "Enter Flight",
+            "duration": 10,
+            "loop": "once",
+            "easing": "smooth",
+            "path": "smooth",
+            "channels": [
+              "position"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              },
+              {
+                "t": 0.001,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              },
+              {
+                "t": 0.1963395719766618,
+                "x": 5.8082188854159185,
+                "z": -3.119460360897116,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "4cd4f3fc-1c0a-4fb2-b868-4f5170597769",
+            "name": "Animation",
+            "duration": 1,
+            "loop": "once",
+            "easing": "smooth",
+            "path": "bezier",
+            "channels": [
+              "position"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": -0.015852359742124733,
+                "z": -3.7380183515192558,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "out": {
+                  "x": 0.0013046679759707996,
+                  "z": 0.3076433361437627
+                }
+              },
+              {
+                "t": 0.324,
+                "x": 3.4830779206457247,
+                "z": 0.14352604900390187,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": -0.0013046679759707996,
+                  "z": -0.3076433361437627
+                },
+                "out": {
+                  "x": 0.003979451938070779,
+                  "z": 0.9383627810293225
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": -0.0039794519380707775,
+                  "z": -0.9383627810293222
+                }
+              }
+            ]
+          },
+          {
+            "id": "8d52cd98-283d-4e72-87d7-b08f4c9153e1",
+            "name": "Still",
+            "duration": 1,
+            "loop": "once",
+            "easing": "smooth",
+            "path": "bezier",
+            "channels": [],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "8e882056-5e85-45b9-acb2-bff5903014c1",
+            "name": "Flight",
+            "duration": 1,
+            "loop": "once",
+            "easing": "smooth",
+            "path": "bezier",
+            "channels": [],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "default",
+            "name": "Still",
+            "clip": "8d52cd98-283d-4e72-87d7-b08f4c9153e1",
+            "mediaState": "default",
+            "speed": 1,
+            "loop": "clip",
+            "hold": true,
+            "relative": true,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "flight",
+            "name": "Flight",
+            "clip": "8e882056-5e85-45b9-acb2-bff5903014c1",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": true,
+            "relative": true,
+            "x": 620,
+            "y": 0
+          },
+          {
+            "id": "play:7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "name": "Enter Flight",
+            "clip": "7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "mediaState": "default",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": true,
+            "x": 310,
+            "y": 0
+          },
+          {
+            "id": "2bbf771c-1fc7-4704-8f8d-b3cb0c0ad3f6",
+            "name": "Animation",
+            "clip": "4cd4f3fc-1c0a-4fb2-b868-4f5170597769",
+            "mediaState": null,
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 810,
+            "y": 0
+          }
+        ],
+        "parameters": [],
+        "transitions": [
+          {
+            "id": "7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "name": "Enter Flight",
+            "from": "default",
+            "to": "play:7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "enabled": true,
+            "conditions": [],
+            "event": "proximity.enter",
+            "signal": "event",
+            "radius": 3.5,
+            "delay": 1,
+            "exitTime": null,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": false,
+            "self": true,
+            "emit": ""
+          },
+          {
+            "id": "end:7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "name": "Finish Enter Flight",
+            "from": "play:7c2608ef-35cb-46de-9d07-a2bccc17814a",
+            "to": "flight",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 2,
+            "delay": 1,
+            "exitTime": 1,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "035e8063-93d9-4811-bc1f-499c1216ab31",
+            "name": "Leave Flight",
+            "from": "flight",
+            "to": "default",
+            "enabled": true,
+            "conditions": [],
+            "event": "proximity.exit",
+            "signal": "event",
+            "radius": 3.5,
+            "delay": 1,
+            "exitTime": null,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": false,
+            "self": true,
+            "emit": ""
+          }
+        ]
+      },
+      "cutout": {
+        "enabled": true,
+        "mode": "keep",
+        "playback": "static",
+        "edgeDirection": "outward",
+        "paths": [],
+        "margin": 0,
+        "marginVariation": 0.33,
+        "marginTemporal": 0,
+        "detail": 0.83,
+        "detailVariation": 0.65,
+        "detailTemporal": 0,
+        "edgeWidth": 3,
+        "edgeVariation": 0.49,
+        "edgeTemporal": 0.15,
+        "edgeStraightBias": 0.75,
+        "resolution": 768
+      }
+    },
+    {
+      "id": "bird-flight-showcase",
+      "name": "Bird · Animation demo",
+      "src": "/worlds/images/d4e690737cc0d3c5148da68f4cbaf46299c6aecf61a8a897e66c8ef12cf374e4.png",
+      "x": -3.3,
+      "z": -0.603923236726728,
+      "width": 1.4,
+      "rotation": 0,
+      "states": [
+        {
+          "id": "default",
+          "name": "Still",
+          "media": {
+            "type": "image",
+            "src": "/worlds/images/d4e690737cc0d3c5148da68f4cbaf46299c6aecf61a8a897e66c8ef12cf374e4.png"
+          },
+          "trigger": {
+            "type": "default"
+          }
+        },
+        {
+          "id": "flight",
+          "name": "Wingbeats",
+          "media": {
+            "type": "sequence",
+            "fps": 12,
+            "loop": true,
+            "frames": [
+              "/worlds/images/d4e690737cc0d3c5148da68f4cbaf46299c6aecf61a8a897e66c8ef12cf374e4.png",
+              "/worlds/images/8473ac1716b473b2124f9bf6b89ed8e7ad6078f246d18ae325f32c66fbab210c.png",
+              "/worlds/images/21b7dcfcddb76a232d9cfef38f4f1c0c00e00b494927223d2191ad7ba40306e1.png",
+              "/worlds/images/3604c2d86ae791353094d5c1c0338ba3e5125689e0f18834378a3051f233df2b.png",
+              "/worlds/images/a84cf2c66a7da2db0b654e6be58d8d63cb6413f875526cd02fbeb7bf0eea905c.png",
+              "/worlds/images/28e562a3c3eb5025e7cbafbe2b4d94a304c5887020571fcc9103f0d2393b82cd.png",
+              "/worlds/images/de751be5520667650fa23e0cc0dcdcd61072f5f0e594b9930402239e290dcb13.png",
+              "/worlds/images/c0a59fcccb4f0ee275ea4ad0373f7a47660e4cb9dc87f6f019d48474680563da.png",
+              "/worlds/images/d1d0c01b26d52659c69cabddf8e5696af86ef3e61f8919d7831bf0521e6da0a0.png",
+              "/worlds/images/1ad54e7c53d132152e1e1a8cca99c94f2bb4b554efd0dc70c30e8aeffdfd7d19.png",
+              "/worlds/images/248eee1958947b0921825e1b36661f6850bd3a6fdff32f0bfed467736933aa9e.png",
+              "/worlds/images/788fa8d7db5b2eedecd64494af983e7a4519fd0a3c712871058ba5c08556ca72.png",
+              "/worlds/images/f1f1de52bbfbf9d1ebd7d6db08e7d4834bf4887e4561ce14c865eb0cf46cdc7c.png",
+              "/worlds/images/7d00aa48cd12164b4ef20e0a02c5b39f1f47f7db98dab7eb0d748fbb20fd3732.png",
+              "/worlds/images/eab252743d1a2921bf0a62323157ddc0bbfb317bb8641d19238a0fc0ac1a12b8.png",
+              "/worlds/images/41d480670d821f77f82d92cb70fbf6be6a50901d263250447372e09321132232.png",
+              "/worlds/images/532b08bd4e3273c1fe963b27d4629e1db743a05aa2668b6cbb5b4c79823d3af0.png",
+              "/worlds/images/85f1c315a8c0f2475771900ab624356844da9c1d49bf56a46f03086f2dee6702.png",
+              "/worlds/images/8d72c67d5085db90fcb43f10b8f65ffa1f5f11571877e1bcd7ab54616cc87fc7.png",
+              "/worlds/images/c055c476fc037e701220005bee45d8916c09a745a4ea44c385db26c4d56e02b3.png",
+              "/worlds/images/dd9d2bc0f04fc87d4c54a7f3cd7ed51f7862217b2f2af4f38c69718e232d679a.png",
+              "/worlds/images/7e592063b422935f099b7fdeba65061fde94eb7d9891f80edfc87f2097d3d7fa.png",
+              "/worlds/images/b7fe95b388ec9dec4b6eb9d01c58a98c089ee7a69053eb0b97e6ecda8902e3b3.png",
+              "/worlds/images/1dce56763f59be9688ab5f811ed5b898a8642b69ca1962f49f56f17cf0a632cb.png",
+              "/worlds/images/5c85a0f364534d2e79dece275d897c84e9113a6f4eab19960c73067c018d9fd5.png",
+              "/worlds/images/b0f44541a6876f321fc6ab61a9deb81f4a4d628baa4b8fcc930846d05c6fd86a.png",
+              "/worlds/images/7b58d0b96342e3e9c68322a3b43386a51d3dcf5232595445fdd1ed84b7a05d26.png",
+              "/worlds/images/00715388259303b82046fa0f436255ce2f8ac483252caaba8ff69bdd0d68240b.png",
+              "/worlds/images/bf7747231df999c47ecbb1a680726a3083d02509755c0835cb0c000626727a50.png",
+              "/worlds/images/b5e06a31f4a04c39d8c25f94e87ef764df07e70d14b21d0dd35c77d338cc7090.png",
+              "/worlds/images/a127e579b194640240ee168d36d3955fa7b1f65babba68952a4fa63e55d9bd1b.png",
+              "/worlds/images/707d3c898b3c8d4d4025cdeff82fcd2991921027890aed8531c640be35ec1c5b.png",
+              "/worlds/images/f864a52ab0ca70849f7063efa8bac00cd46b9dc7f75b62b929a81c43026911f6.png",
+              "/worlds/images/f0b2494665263bc08b92fca2b621e27ad0f29af0389a5f93a87a37b946d21329.png",
+              "/worlds/images/7fc405e94cff0f1f28d4e16b05bfbed40b7ce94697f2d397fe840152c168632d.png",
+              "/worlds/images/47c861390f8bc81b4fd91b4856e14dc28bcebf952de2ee8c81f503d03bb0df02.png",
+              "/worlds/images/cfaa422fcd2de04188313f31ebe65ad427cbf42240092d82f372c322ea0205a1.png",
+              "/worlds/images/fa4e915107deadc1ac8ac500646ebe55aa7982fbc8c340d1b6b2cc3bfaa39ea3.png",
+              "/worlds/images/19d1452b6523455974a61af77403373347e7a29089ec0934eabdd2a1692acf33.png",
+              "/worlds/images/22c9df732eb82446a459691e466985fd0afacf7be0262a067ecdeaeca38f8813.png",
+              "/worlds/images/e961734669a61a94b85a8e3cc62609bf40a58fee2e0c2588d68af82c3fb4d195.png",
+              "/worlds/images/e1edb78b1afa3c8259793254e049b4f4710e5c74d7fa77677f6d8988a6b604be.png",
+              "/worlds/images/cbb4349ca6040b184bb9af9391e218bdebfc20815aa831b2fde4fa66737991d6.png",
+              "/worlds/images/d6f3c13def0818faf307252833be4991be203be43591065dfc99cc1d0b933acd.png",
+              "/worlds/images/3078cff5af399b38a7527f11a4fcb2a7e467e9c512b3b4f1e9f12e82376c7bf6.png",
+              "/worlds/images/92f27f0f7c4ff4f46d6bd1f41e8f0aa9cdb075a868bf3424638f2e0aa0b01882.png",
+              "/worlds/images/3a149c1466d833a2529f530bdcbd1e5ab1dd733f091aa71554cc79a5ea8bc34a.png",
+              "/worlds/images/7a512c3fd3d60de3d2a5b9817da67934c7aad6322a0e191be3f4db49a0a01024.png",
+              "/worlds/images/17402552a55e242916eddc0d21004e9dfbabd89c4a815a15df6dd48e758a8c81.png",
+              "/worlds/images/019b23216f8933a55adc5327fb42be46c059a86b8e0ba51422aa93f6f24b45bf.png",
+              "/worlds/images/7228d04b893a7e8f10ac98568df39bf8559c7b880575ee0c56e481956a72ff69.png"
+            ],
+            "bake": {
+              "src": "/worlds/media/9f6eea78cc7eb411ed7d1a0933bcddd4a72e01f80157a4b1fd80b3d8d7cf8a22.mp4",
+              "poster": "/worlds/images/3045ab930ff5366558660ff638b4b44178930f0786469ff2f73fbb18ba6d1cdc.png",
+              "key": {
+                "enabled": true,
+                "color": "#000000",
+                "tolerance": 0.018,
+                "softness": 0.023,
+                "spill": 0
+              },
+              "resolution": 768,
+              "fps": 6
+            }
+          },
+          "trigger": {
+            "type": "proximity",
+            "radius": 3.5
+          }
+        }
+      ],
+      "behavior": {
+        "version": 2,
+        "enabled": true,
+        "initial": "hover",
+        "clips": [
+          {
+            "id": "bird-hover",
+            "name": "Hover",
+            "duration": 1.8,
+            "loop": "pingpong",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.011666666666666667
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.011666666666666667
+                }
+              },
+              {
+                "t": 0.25,
+                "x": 0,
+                "z": -0.035,
+                "rotation": -0.03490658503988659,
+                "scale": 1.02,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0
+                }
+              },
+              {
+                "t": 0.5,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": -0.011666666666666667
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0.011666666666666667
+                }
+              },
+              {
+                "t": 0.75,
+                "x": 0,
+                "z": 0.035,
+                "rotation": 0.03490658503988659,
+                "scale": 0.985,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.011666666666666667
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.011666666666666667
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-takeoff",
+            "name": "Take off",
+            "duration": 1.3,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0.013333333333333334,
+                  "z": -0.016666666666666666
+                },
+                "out": {
+                  "x": -0.013333333333333334,
+                  "z": 0.016666666666666666
+                }
+              },
+              {
+                "t": 0.22,
+                "x": -0.08,
+                "z": 0.1,
+                "rotation": 0.12217304763960307,
+                "scale": 0.94,
+                "opacity": 1,
+                "in": {
+                  "x": -0.02,
+                  "z": 0.06333333333333334
+                },
+                "out": {
+                  "x": 0.02,
+                  "z": -0.06333333333333334
+                }
+              },
+              {
+                "t": 0.55,
+                "x": 0.12,
+                "z": -0.38,
+                "rotation": -0.2617993877991494,
+                "scale": 1.06,
+                "opacity": 1,
+                "in": {
+                  "x": -0.11333333333333333,
+                  "z": 0.13333333333333333
+                },
+                "out": {
+                  "x": 0.11333333333333333,
+                  "z": -0.13333333333333333
+                }
+              },
+              {
+                "t": 1,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": -0.08,
+                  "z": 0.05333333333333332
+                },
+                "out": {
+                  "x": 0.08,
+                  "z": -0.05333333333333332
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-cruise",
+            "name": "Cruise",
+            "duration": 4.8,
+            "loop": "loop",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.26666666666666666
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.26666666666666666
+                }
+              },
+              {
+                "t": 0.25,
+                "x": 2,
+                "z": -1.35,
+                "rotation": -0.22689280275926285,
+                "scale": 0.9,
+                "opacity": 0.95,
+                "in": {
+                  "x": -0.48333333333333334,
+                  "z": 0
+                },
+                "out": {
+                  "x": 0.48333333333333334,
+                  "z": 0
+                }
+              },
+              {
+                "t": 0.5,
+                "x": 3.5,
+                "z": -0.7,
+                "rotation": 0.15707963267948966,
+                "scale": 0.82,
+                "opacity": 0.9,
+                "in": {
+                  "x": 0,
+                  "z": -0.26666666666666666
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0.26666666666666666
+                }
+              },
+              {
+                "t": 0.75,
+                "x": 2,
+                "z": 0.25,
+                "rotation": 0.20943951023931953,
+                "scale": 0.95,
+                "opacity": 1,
+                "in": {
+                  "x": 0.48333333333333334,
+                  "z": 0
+                },
+                "out": {
+                  "x": -0.48333333333333334,
+                  "z": 0
+                }
+              },
+              {
+                "t": 1,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.26666666666666666
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.26666666666666666
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-swoop",
+            "name": "Swoop",
+            "duration": 2.2,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": -0.18333333333333335,
+                  "z": 0.19999999999999998
+                },
+                "out": {
+                  "x": 0.18333333333333335,
+                  "z": -0.19999999999999998
+                }
+              },
+              {
+                "t": 0.22,
+                "x": 1.7,
+                "z": -1.9,
+                "rotation": -0.4886921905584123,
+                "scale": 0.75,
+                "opacity": 0.86,
+                "in": {
+                  "x": -0.5333333333333333,
+                  "z": -0.06666666666666667
+                },
+                "out": {
+                  "x": 0.5333333333333333,
+                  "z": 0.06666666666666667
+                }
+              },
+              {
+                "t": 0.5,
+                "x": 3.8,
+                "z": -0.3,
+                "rotation": 0.3839724354387525,
+                "scale": 1.12,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": -0.4083333333333334
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0.4083333333333334
+                }
+              },
+              {
+                "t": 0.76,
+                "x": 1.7,
+                "z": 0.55,
+                "rotation": 0.3141592653589793,
+                "scale": 1.07,
+                "opacity": 1,
+                "in": {
+                  "x": 0.5333333333333333,
+                  "z": 0.06666666666666667
+                },
+                "out": {
+                  "x": -0.5333333333333333,
+                  "z": -0.06666666666666667
+                }
+              },
+              {
+                "t": 1,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0.18333333333333335,
+                  "z": 0.20833333333333334
+                },
+                "out": {
+                  "x": -0.18333333333333335,
+                  "z": -0.20833333333333334
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-land",
+            "name": "Land",
+            "duration": 1.5,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0.6,
+                "z": -0.7,
+                "rotation": -0.13962634015954636,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0.041666666666666664,
+                  "z": -0.075
+                },
+                "out": {
+                  "x": -0.041666666666666664,
+                  "z": 0.075
+                }
+              },
+              {
+                "t": 0.35,
+                "x": 0.35,
+                "z": -0.25,
+                "rotation": 0.15707963267948966,
+                "scale": 1.04,
+                "opacity": 1,
+                "in": {
+                  "x": 0.09999999999999999,
+                  "z": -0.12999999999999998
+                },
+                "out": {
+                  "x": -0.09999999999999999,
+                  "z": 0.12999999999999998
+                }
+              },
+              {
+                "t": 0.75,
+                "x": 0,
+                "z": 0.08,
+                "rotation": -0.05235987755982988,
+                "scale": 0.95,
+                "opacity": 1,
+                "in": {
+                  "x": 0.05833333333333333,
+                  "z": -0.041666666666666664
+                },
+                "out": {
+                  "x": -0.05833333333333333,
+                  "z": 0.041666666666666664
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.013333333333333334
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.013333333333333334
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-fade",
+            "name": "Fade out",
+            "duration": 0.85,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": 0.02
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.02
+                }
+              },
+              {
+                "t": 0.45,
+                "x": 0,
+                "z": -0.12,
+                "rotation": -0.13962634015954636,
+                "scale": 0.9,
+                "opacity": 0.65,
+                "in": {
+                  "x": 0,
+                  "z": 0.06666666666666667
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.06666666666666667
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": -0.4,
+                "rotation": -0.24434609527920614,
+                "scale": 0.65,
+                "opacity": 0,
+                "in": {
+                  "x": 0,
+                  "z": 0.04666666666666667
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.04666666666666667
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-hidden",
+            "name": "Hidden",
+            "duration": 1,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 0,
+                "in": {
+                  "x": 0,
+                  "z": 0
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 0,
+                "in": {
+                  "x": 0,
+                  "z": 0
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "bird-appear",
+            "name": "Appear",
+            "duration": 1,
+            "loop": "once",
+            "easing": "linear",
+            "path": "bezier",
+            "channels": [
+              "position",
+              "rotation",
+              "scale",
+              "opacity"
+            ],
+            "keys": [
+              {
+                "t": 0,
+                "x": 0,
+                "z": 0.25,
+                "rotation": 0.13962634015954636,
+                "scale": 0.65,
+                "opacity": 0,
+                "in": {
+                  "x": 0,
+                  "z": 0.049999999999999996
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.049999999999999996
+                }
+              },
+              {
+                "t": 0.65,
+                "x": 0,
+                "z": -0.05,
+                "rotation": -0.05235987755982988,
+                "scale": 1.05,
+                "opacity": 0.9,
+                "in": {
+                  "x": 0,
+                  "z": 0.041666666666666664
+                },
+                "out": {
+                  "x": 0,
+                  "z": -0.041666666666666664
+                }
+              },
+              {
+                "t": 1,
+                "x": 0,
+                "z": 0,
+                "rotation": 0,
+                "scale": 1,
+                "opacity": 1,
+                "in": {
+                  "x": 0,
+                  "z": -0.008333333333333333
+                },
+                "out": {
+                  "x": 0,
+                  "z": 0.008333333333333333
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "hover",
+            "name": "Hover",
+            "clip": "bird-hover",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "takeoff",
+            "name": "Take off",
+            "clip": "bird-takeoff",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 310,
+            "y": 0
+          },
+          {
+            "id": "cruise",
+            "name": "Cruise",
+            "clip": "bird-cruise",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 620,
+            "y": 0
+          },
+          {
+            "id": "swoop",
+            "name": "Swoop",
+            "clip": "bird-swoop",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 620,
+            "y": 170
+          },
+          {
+            "id": "land",
+            "name": "Land",
+            "clip": "bird-land",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 310,
+            "y": 170
+          },
+          {
+            "id": "fade",
+            "name": "Fade out",
+            "clip": "bird-fade",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": true,
+            "x": 0,
+            "y": 340
+          },
+          {
+            "id": "hidden",
+            "name": "Hidden",
+            "clip": "bird-hidden",
+            "mediaState": "default",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": true,
+            "x": 310,
+            "y": 340
+          },
+          {
+            "id": "appear",
+            "name": "Appear",
+            "clip": "bird-appear",
+            "mediaState": "flight",
+            "speed": 1,
+            "loop": "clip",
+            "hold": false,
+            "relative": false,
+            "x": 620,
+            "y": 340
+          }
+        ],
+        "parameters": [
+          {
+            "id": "bird-input-auto",
+            "name": "Auto pilot",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "bird-input-wind",
+            "name": "Wind",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "id": "bird-input-mode",
+            "name": "Flight mode",
+            "type": "integer",
+            "default": 0
+          },
+          {
+            "id": "bird-input-take-off",
+            "name": "Take off",
+            "type": "trigger",
+            "default": false
+          },
+          {
+            "id": "bird-input-swoop",
+            "name": "Swoop",
+            "type": "trigger",
+            "default": false
+          },
+          {
+            "id": "bird-input-land",
+            "name": "Land",
+            "type": "trigger",
+            "default": false
+          },
+          {
+            "id": "bird-input-hide",
+            "name": "Hide",
+            "type": "trigger",
+            "default": false
+          },
+          {
+            "id": "bird-input-show",
+            "name": "Show",
+            "type": "trigger",
+            "default": false
+          },
+          {
+            "id": "bird-input-stop",
+            "name": "Stop",
+            "type": "trigger",
+            "default": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "bird-route-stop",
+            "name": "stop",
+            "from": "*",
+            "to": "$exit",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-stop",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-hide",
+            "name": "hide",
+            "from": "*",
+            "to": "fade",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-hide",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.08,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-show",
+            "name": "show",
+            "from": "hidden",
+            "to": "appear",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-show",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-show-event",
+            "name": "show event",
+            "from": "hidden",
+            "to": "appear",
+            "enabled": true,
+            "conditions": [],
+            "event": "signal",
+            "signal": "bird.show",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-fade-complete",
+            "name": "fade complete",
+            "from": "fade",
+            "to": "hidden",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-appear-complete",
+            "name": "appear complete",
+            "from": "appear",
+            "to": "hover",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0.08,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-takeoff-hover",
+            "name": "takeoff hover",
+            "from": "hover",
+            "to": "takeoff",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-take-off",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-takeoff-land",
+            "name": "takeoff land",
+            "from": "land",
+            "to": "takeoff",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-take-off",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-land-takeoff",
+            "name": "land takeoff",
+            "from": "takeoff",
+            "to": "land",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-land",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.3,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-land-cruise",
+            "name": "land cruise",
+            "from": "cruise",
+            "to": "land",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-land",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.3,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-land-swoop",
+            "name": "land swoop",
+            "from": "swoop",
+            "to": "land",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-land",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.3,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-swoop-command",
+            "name": "swoop command",
+            "from": "cruise",
+            "to": "swoop",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-swoop",
+                "operator": "fired",
+                "value": true
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.25,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-wind-gust",
+            "name": "wind gust",
+            "from": "cruise",
+            "to": "swoop",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-wind",
+                "operator": ">=",
+                "value": 0.6
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 0.25,
+            "duration": 0.3,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-acrobatics",
+            "name": "acrobatics",
+            "from": "cruise",
+            "to": "swoop",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-mode",
+                "operator": "==",
+                "value": 1
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-auto-takeoff",
+            "name": "auto takeoff",
+            "from": "hover",
+            "to": "takeoff",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-auto",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "event": "timer",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-click-takeoff",
+            "name": "click takeoff",
+            "from": "hover",
+            "to": "takeoff",
+            "enabled": true,
+            "conditions": [],
+            "event": "interact",
+            "signal": "",
+            "radius": 2,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-nearby-takeoff",
+            "name": "nearby takeoff",
+            "from": "hover",
+            "to": "takeoff",
+            "enabled": true,
+            "conditions": [],
+            "event": "proximity.enter",
+            "signal": "",
+            "radius": 1.2,
+            "delay": 1.8,
+            "exitTime": null,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-flight-started",
+            "name": "flight started",
+            "from": "takeoff",
+            "to": "cruise",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": "bird.flying"
+          },
+          {
+            "id": "bird-route-swoop-complete",
+            "name": "swoop complete",
+            "from": "swoop",
+            "to": "cruise",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-auto-land",
+            "name": "auto land",
+            "from": "cruise",
+            "to": "land",
+            "enabled": true,
+            "conditions": [
+              {
+                "parameter": "bird-input-auto",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "parameter": "bird-input-mode",
+                "operator": "==",
+                "value": 0
+              },
+              {
+                "parameter": "bird-input-wind",
+                "operator": "<",
+                "value": 0.6
+              }
+            ],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 2,
+            "duration": 0.18,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": ""
+          },
+          {
+            "id": "bird-route-touchdown",
+            "name": "touchdown",
+            "from": "land",
+            "to": "hover",
+            "enabled": true,
+            "conditions": [],
+            "event": "always",
+            "signal": "",
+            "radius": 1.4,
+            "delay": 1.8,
+            "exitTime": 1,
+            "duration": 0.12,
+            "offset": 0,
+            "interruptible": true,
+            "self": false,
+            "emit": "bird.landed"
+          }
+        ]
+      },
       "cutout": {
         "enabled": true,
         "mode": "keep",
@@ -5337,8 +6987,8 @@
     {
       "id": "71e54044-dcdb-4e02-a8f8-2007ff5599f2",
       "name": "Attention 3",
-      "x": 7.657469697767413,
-      "z": -5.040788948069615,
+      "x": 6.970100511379209,
+      "z": -5.1082801328778675,
       "height": 5,
       "importance": 1
     }

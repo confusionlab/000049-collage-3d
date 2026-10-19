@@ -9,16 +9,16 @@
   </head>
   <body>
     <main>
-      <section class="stage" aria-label="Interactive 3D model viewer">
+      <section class="stage">
         <div id="viewport"></div>
-        <div id="loading" role="status">Loading…</div>
+        <div id="loading">Loading…</div>
 
       </section>
-      <aside class="inspector"><div class="inspector-tabs" role="tablist" aria-label="Stage controls"><button id="inspector-tab-look" data-inspector="look" role="tab" aria-controls="inspector-look" aria-selected="true" tabindex="0">Look</button><button id="inspector-tab-motion" data-inspector="motion" role="tab" aria-controls="inspector-motion" aria-selected="false" tabindex="-1">Motion</button><button id="inspector-tab-scene" data-inspector="scene" role="tab" aria-controls="inspector-scene" aria-selected="false" tabindex="-1">Scene</button></div><div class="inspector-panels"><div id="inspector-look" class="inspector-panel" role="tabpanel" aria-labelledby="inspector-tab-look"><details class="inspector-group" open><summary>Film</summary><label class="slider-label" for="grain">Film grain <output for="grain">70%</output></label><input id="grain" type="range" min="0" max="1.5" step="0.05" value="0.7" />
+      <aside class="inspector"><div class="inspector-tabs"><button id="inspector-tab-look" data-inspector="look" data-selected="true">Look</button><button id="inspector-tab-motion" data-inspector="motion" data-selected="false">Motion</button><button id="inspector-tab-scene" data-inspector="scene" data-selected="false">Scene</button></div><div class="inspector-panels"><div id="inspector-look" class="inspector-panel"><details class="inspector-group" open><summary>Film</summary><label class="slider-label" for="grain">Film grain <output for="grain">70%</output></label><input id="grain" type="range" min="0" max="1.5" step="0.05" value="0.7" />
           <label class="slider-label" for="softness">Lens softness <output for="softness">65%</output></label><input id="softness" type="range" min="0" max="1.5" step="0.05" value="0.65" />
           <label class="slider-label" for="shutter">Shutter blur <output for="shutter">48%</output></label><input id="shutter" type="range" min="0" max="0.9" step="0.02" value="0.48" />
           </details><details class="inspector-group"><summary>Texture overlays</summary>
-            <label class="toggle-row">Enabled<input id="overlay-enabled" type="checkbox" role="switch" checked /></label>
+            <label class="toggle-row">Enabled<input id="overlay-enabled" type="checkbox" checked /></label>
             <label class="slider-label" for="overlay-intensity">Overall intensity<output for="overlay-intensity">35%</output></label><input id="overlay-intensity" type="range" min="0" max="1" step="0.01" value="0.35" />
             <label class="slider-label" for="overlay-frequency" title="How often the texture changes; zero holds one texture">Change rate<output for="overlay-frequency">20%</output></label><input id="overlay-frequency" type="range" min="0" max="1" step="0.01" value="0.2" title="How often the texture changes; zero holds one texture" />
             <label class="slider-label" for="overlay-variation">Variation<output for="overlay-variation">80%</output></label><input id="overlay-variation" type="range" min="0" max="1" step="0.01" value="0.8" />
@@ -29,23 +29,23 @@
               <label class="slider-label" for="overlay-hairIntensity">Hair<output for="overlay-hairIntensity">70%</output></label><input id="overlay-hairIntensity" type="range" min="0" max="1" step="0.01" value="0.7" />
             </fieldset>
           </details><details class="inspector-group" open><summary>Paper</summary><div class="capture-row paper-resolution"><label for="edgeResolution">Edge resolution</label><select id="edgeResolution"><option value="192">192 px · Low</option><option value="384" selected>384 px · Standard</option><option value="768">768 px · High</option><option value="1024">1,024 px · Fine</option></select></div><fieldset class="paper-property"><legend>Margin</legend>
-  <label class="slider-label" for="margin">Base width<output for="margin">5 px</output></label><input id="margin" aria-label="Margin base width" type="range" min="0" max="100" step="1" value="5" />
-  <label class="slider-label" for="marginVariation">Spatial variation<output for="marginVariation">62%</output></label><input id="marginVariation" aria-label="Margin spatial variation" type="range" min="0" max="1" step="0.01" value="0.62" />
-  <label class="slider-label" for="marginTemporal">Temporal variation<output for="marginTemporal">43%</output></label><input id="marginTemporal" aria-label="Margin temporal variation" type="range" min="0" max="1" step="0.01" value="0.43" />
+  <label class="slider-label" for="margin">Base width<output for="margin">5 px</output></label><input id="margin" type="range" min="0" max="100" step="1" value="5" />
+  <label class="slider-label" for="marginVariation">Spatial variation<output for="marginVariation">62%</output></label><input id="marginVariation" type="range" min="0" max="1" step="0.01" value="0.62" />
+  <label class="slider-label" for="marginTemporal">Temporal variation<output for="marginTemporal">43%</output></label><input id="marginTemporal" type="range" min="0" max="1" step="0.01" value="0.43" />
 </fieldset>
 <fieldset class="paper-property"><legend>Contour detail</legend>
-  <label class="slider-label" for="detail">Base detail<output for="detail">70%</output></label><input id="detail" aria-label="Contour detail base detail" type="range" min="0" max="1" step="0.01" value="0.7" />
-  <label class="slider-label" for="detailVariation">Spatial variation<output for="detailVariation">65%</output></label><input id="detailVariation" aria-label="Contour detail spatial variation" type="range" min="0" max="1" step="0.01" value="0.65" />
-  <label class="slider-label" for="detailTemporal">Temporal variation<output for="detailTemporal">43%</output></label><input id="detailTemporal" aria-label="Contour detail temporal variation" type="range" min="0" max="1" step="0.01" value="0.43" />
+  <label class="slider-label" for="detail">Base detail<output for="detail">70%</output></label><input id="detail" type="range" min="0" max="1" step="0.01" value="0.7" />
+  <label class="slider-label" for="detailVariation">Spatial variation<output for="detailVariation">65%</output></label><input id="detailVariation" type="range" min="0" max="1" step="0.01" value="0.65" />
+  <label class="slider-label" for="detailTemporal">Temporal variation<output for="detailTemporal">43%</output></label><input id="detailTemporal" type="range" min="0" max="1" step="0.01" value="0.43" />
 </fieldset>
 <fieldset class="paper-property"><legend>White edge</legend>
-  <label class="slider-label" for="edgeWidth">Base width<output for="edgeWidth">2.2 px</output></label><input id="edgeWidth" aria-label="White edge base width" type="range" min="0" max="20" step="0.1" value="2.2" />
-  <label class="slider-label" for="edgeVariation">Spatial variation<output for="edgeVariation">48%</output></label><input id="edgeVariation" aria-label="White edge spatial variation" type="range" min="0" max="1" step="0.01" value="0.48" />
-  <label class="slider-label" for="edgeTemporal">Temporal variation<output for="edgeTemporal">43%</output></label><input id="edgeTemporal" aria-label="White edge temporal variation" type="range" min="0" max="1" step="0.01" value="0.43" />
-  <label class="slider-label" for="edgeMotion">Motion response<output for="edgeMotion">0%</output></label><input id="edgeMotion" aria-label="White edge motion response" type="range" min="0" max="1" step="0.01" value="0" />
+  <label class="slider-label" for="edgeWidth">Base width<output for="edgeWidth">2.2 px</output></label><input id="edgeWidth" type="range" min="0" max="20" step="0.1" value="2.2" />
+  <label class="slider-label" for="edgeVariation">Spatial variation<output for="edgeVariation">48%</output></label><input id="edgeVariation" type="range" min="0" max="1" step="0.01" value="0.48" />
+  <label class="slider-label" for="edgeTemporal">Temporal variation<output for="edgeTemporal">43%</output></label><input id="edgeTemporal" type="range" min="0" max="1" step="0.01" value="0.43" />
+  <label class="slider-label" for="edgeMotion">Motion response<output for="edgeMotion">0%</output></label><input id="edgeMotion" type="range" min="0" max="1" step="0.01" value="0" />
 </fieldset>
-          <label class="toggle-row">Silhouette cutout<input id="cutout" type="checkbox" role="switch" checked /></label>
-          <label class="toggle-row">Black &amp; white<input id="monochrome" type="checkbox" role="switch" /></label>
+          <label class="toggle-row">Silhouette cutout<input id="cutout" type="checkbox" checked /></label>
+          <label class="toggle-row">Black &amp; white<input id="monochrome" type="checkbox" /></label>
           </details><details class="color-grade">
             <summary>Color grading</summary>
             
@@ -59,16 +59,16 @@
             <label class="slider-label" for="grade-green">Magenta / green <output for="grade-green">0</output></label><input id="grade-green" type="range" min="-1" max="1" step="0.01" value="0" />
             <label class="slider-label" for="grade-blue">Yellow / blue <output for="grade-blue">0</output></label><input id="grade-blue" type="range" min="-1" max="1" step="0.01" value="0" />
             <button id="reset-grade" type="button">Reset color grading ↺</button>
-          </details></div><div id="inspector-motion" class="inspector-panel" role="tabpanel" aria-labelledby="inspector-tab-motion" hidden><section class="panel"><div class="section-title"><h2>Character</h2></div><div id="models" role="group" aria-label="Choose a person"><button data-model="meshy" class="selected" aria-pressed="true">Meshy</button><button data-model="eric" aria-pressed="false">Eric</button><button data-model="carla" aria-pressed="false">Carla</button><button data-model="claudia" aria-pressed="false">Claudia</button></div><label class="slider-label" for="faceThreshold">Face target threshold <output for="faceThreshold">0.80</output></label><input id="faceThreshold" type="range" min="0" max="1" step="0.01" value="0.8" title="After walking stops, face visible targets whose importance is at least this value." /></section><section class="panel motion-panel"><div class="section-title"><h2>Motion</h2><button class="text-link" id="browse-motions">Browse motions</button></div>
-          <div class="motion-grid" role="group" aria-label="Choose a motion">
-            <button data-motion="idle" class="selected" aria-pressed="true"><span>Idle</span><i data-weight="idle"></i></button>
-            <button data-motion="walk" aria-pressed="false"><span>Walk</span><i data-weight="walk"></i></button>
-            <button data-motion="run" aria-pressed="false"><span>Jog</span><i data-weight="run"></i></button>
-            <button data-motion="sit" aria-pressed="false"><span>Sit</span><i data-weight="sit"></i></button>
-            <button data-motion="talk" aria-pressed="false"><span>Talk</span><i data-weight="talk"></i></button>
+          </details></div><div id="inspector-motion" class="inspector-panel" hidden><section class="panel"><div class="section-title"><h2>Character</h2></div><div id="models"><button data-model="meshy" class="selected" data-active="true">Meshy</button><button data-model="eric" data-active="false">Eric</button><button data-model="carla" data-active="false">Carla</button><button data-model="claudia" data-active="false">Claudia</button></div><label class="slider-label" for="faceThreshold">Face target threshold <output for="faceThreshold">0.80</output></label><input id="faceThreshold" type="range" min="0" max="1" step="0.01" value="0.8" title="After walking stops, face visible targets whose importance is at least this value." /></section><section class="panel motion-panel"><div class="section-title"><h2>Motion</h2><button class="text-link" id="browse-motions">Browse motions</button></div>
+          <div class="motion-grid">
+            <button data-motion="idle" class="selected" data-active="true"><span>Idle</span><i data-weight="idle"></i></button>
+            <button data-motion="walk" data-active="false"><span>Walk</span><i data-weight="walk"></i></button>
+            <button data-motion="run" data-active="false"><span>Jog</span><i data-weight="run"></i></button>
+            <button data-motion="sit" data-active="false"><span>Sit</span><i data-weight="sit"></i></button>
+            <button data-motion="talk" data-active="false"><span>Talk</span><i data-weight="talk"></i></button>
           </div>
-          <div class="motion-caption"><span class="status-dot"></span><span id="motion-status" aria-live="polite">At ease</span></div>
-          <label class="toggle-row">Automatic motion<input id="automatic" type="checkbox" role="switch" /></label>
+          <div class="motion-caption"><span class="status-dot"></span><span id="motion-status">At ease</span></div>
+          <label class="toggle-row">Automatic motion<input id="automatic" type="checkbox" /></label>
           <label class="slider-label" for="tempo">Tempo <output for="tempo">1.00×</output></label><input id="tempo" type="range" min="0.5" max="1.5" step="0.05" value="1" />
         </section><section class="panel"><div class="section-title"><h2>Attention</h2></div><label class="slider-label" for="gaze">Looking around <output for="gaze">0.70</output></label><input id="gaze" type="range" min="0" max="1" step="0.01" value="0.7" />
 <label class="slider-label" for="torsoFollow">Torso follow <output for="torsoFollow">30%</output></label><input id="torsoFollow" type="range" min="0" max="1" step="0.01" value="0.3" />
@@ -79,18 +79,18 @@
           
           <label class="slider-label" for="posture">Posture variation <output for="posture">0.35</output></label><input id="posture" type="range" min="0" max="1" step="0.01" value="0.35" />
           
-        </section></div><div id="inspector-scene" class="inspector-panel" role="tabpanel" aria-labelledby="inspector-tab-scene" hidden><div class="world-controls"><label class="world-choice">Scene <select id="world-mode" aria-label="Scene layout"><option value="2d">2D collage</option><option value="3d">3D test</option></select></label></div><details class="inspector-group" open><summary>Camera</summary><label class="slider-label" for="default-zoom">Default zoom <output for="default-zoom">1.00×</output></label><input id="default-zoom" type="range" min="0.3" max="3" step="0.05" value="1" /><label class="slider-label" for="camera-duration">Return duration <output for="camera-duration">0.85 s</output></label><input id="camera-duration" type="range" min="0.1" max="3" step="0.05" value="0.85" /><div class="capture-row"><label for="camera-easing">Easing</label><select id="camera-easing"><option value="smooth">Smooth</option><option value="ease-out">Ease out</option><option value="linear">Linear</option></select></div></details><details class="inspector-group" open><summary>Capture</summary><div class="capture-row"><label for="capture-fps">Capture rate</label><select id="capture-fps"><option value="5">5 fps</option><option value="6" selected>6 fps</option><option value="8">8 fps</option></select></div>
-          <label class="toggle-row">Adaptive capture<input id="adaptive-capture" type="checkbox" role="switch" /></label>
+        </section></div><div id="inspector-scene" class="inspector-panel" hidden><div class="world-controls"><label class="world-choice">Scene <select id="world-mode"><option value="2d">2D collage</option><option value="3d">3D test</option></select></label></div><details class="inspector-group" open><summary>Camera</summary><label class="slider-label" for="default-zoom">Default zoom <output for="default-zoom">1.00×</output></label><input id="default-zoom" type="range" min="0.3" max="3" step="0.05" value="1" /><label class="slider-label" for="camera-duration">Return duration <output for="camera-duration">0.85 s</output></label><input id="camera-duration" type="range" min="0.1" max="3" step="0.05" value="0.85" /><div class="capture-row"><label for="camera-easing">Easing</label><select id="camera-easing"><option value="smooth">Smooth</option><option value="ease-out">Ease out</option><option value="linear">Linear</option></select></div></details><details class="inspector-group" open><summary>Capture</summary><div class="capture-row"><label for="capture-fps">Capture rate</label><select id="capture-fps"><option value="5">5 fps</option><option value="6" selected>6 fps</option><option value="8">8 fps</option></select></div>
+          <label class="toggle-row">Adaptive capture<input id="adaptive-capture" type="checkbox" /></label>
           <label class="slider-label" for="minimum-fps">Minimum frame rate <output for="minimum-fps">0.5 fps</output></label><input id="minimum-fps" type="range" min="0" max="12" step="0.5" value="0.5" />
           <label class="slider-label" for="maximum-fps">Maximum frame rate <output for="maximum-fps">6 fps</output></label><input id="maximum-fps" type="range" min="1" max="24" step="1" value="6" />
           <label class="slider-label" for="movement-threshold">Movement threshold <output for="movement-threshold">12%</output></label><input id="movement-threshold" type="range" min="0" max="0.9" step="0.01" value="0.12" />
           <p class="note" id="adaptive-range">Fixed 6 fps.</p>
           </details><details id="performance-monitor" class="inspector-group performance-monitor"><summary>Performance</summary>
-          <label class="toggle-row">Monitor performance<input id="performance-enabled" type="checkbox" role="switch" /></label>
+          <label class="toggle-row">Monitor performance<input id="performance-enabled" type="checkbox" /></label>
           <p class="performance-assessment" data-perf="assessment">Monitoring off</p><p class="performance-detail" data-perf="detail">Enable to measure display frames.</p>
           <dl class="performance-metrics"><div><dt>Display frame rate</dt><dd data-perf="fps">—</dd></div><div><dt>Frame CPU p95</dt><dd data-perf="frame">—</dd></div><div><dt>Capture CPU p95</dt><dd data-perf="capture">—</dd></div><div><dt>Long frames &gt;25 ms</dt><dd data-perf="long">—</dd></div><div><dt>Shutter samples</dt><dd data-perf="samples">—</dd></div></dl>
           <p class="performance-window" data-perf="window">No samples yet.</p><p class="performance-note">60 Hz budget: 16.7 ms. CPU-side timing includes JavaScript and rendering submission; GPU completion is not measured. Photograph capture rate is separate from display frame rate.</p>
-          </details><section class="panel last"><div class="section-title"><h2>Debug</h2></div><label class="toggle-row">Show skeleton<input id="skeleton" type="checkbox" role="switch" /></label><label class="toggle-row">Show rest pose<input id="rest" type="checkbox" role="switch" /></label></section></div></div><div class="inspector-footer"><div class="photo-actions"><button id="play" aria-pressed="false">Ⅱ Pause motion</button><button id="save-frame">Save frame ↓</button></div><div class="defaults-save"><button id="save-defaults" disabled>Save defaults</button><span id="defaults-status" role="status">Saved</span></div></div></aside>
+          </details><section class="panel last"><div class="section-title"><h2>Debug</h2></div><label class="toggle-row">Show skeleton<input id="skeleton" type="checkbox" /></label><label class="toggle-row">Show rest pose<input id="rest" type="checkbox" /></label></section></div></div><div class="inspector-footer"><div class="photo-actions"><button id="play" data-active="false">Ⅱ Pause motion</button><button id="save-frame">Save frame ↓</button></div><div class="defaults-save"><button id="save-defaults" disabled>Save defaults</button><span id="defaults-status">Saved</span></div></div></aside>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

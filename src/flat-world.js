@@ -1,3 +1,5 @@
+import {transformedObject,flushBehaviorSignals} from './object-behavior.js';
+import {imageHit} from './image-hit-test.js';
 import * as THREE from 'three';
 import {WorldObjectMedia} from './world-media.js';
 import {imageParallaxOffset} from './image-parallax.js';
@@ -36,14 +38,27 @@ export class FlatWorld {
     const world=defaultWorld();world.images[0].src=imageUrl;
     this.ready=this.setDocument(world);
   }
-  async setDocument(input){
+  async setDocument(input,{reset=false}={}){
+    if(!reset&&this.document&&JSON.stringify(input)===JSON.stringify(this.document))return this.document;
     const document=validateWorld(input),version=++this.loadVersion;
     const images=await Promise.all(document.images.map(layer=>new Promise(resolve=>{
       const image=new Image();image.onload=()=>resolve({...layer,image});
       image.onerror=()=>resolve({...layer,image:null});image.src=layer.src;
     })));
-    if(version===this.loadVersion){for(const layer of this.images)layer.mediaRuntime?.dispose();this.document=document;this.images=images;for(const layer of images)if(layer.states&&layer.image)layer.mediaRuntime=new WorldObjectMedia(layer,layer.image);}
+    if(version===this.loadVersion){for(const layer of this.images)layer.mediaRuntime?.dispose();this.document=document;this.images=images;for(const layer of images)if((layer.states||layer.behavior?.enabled)&&layer.image)layer.mediaRuntime=new WorldObjectMedia(layer,layer.image);}
     return document;
+  }
+  animationControllers(){return this.images.filter(l=>l.mediaRuntime?.behavior).map(l=>({id:l.id,name:l.name,behavior:l.mediaRuntime.behavior}));}
+  interactAt(x,y,actorPosition){
+    for(const layer of [...this.images].reverse()){
+      if(!layer.mediaRuntime?.behavior)continue;const shown=layer.shown||layer,center=layer.drawnCenter||this.project(shown),angle=-shown.rotation,dx=x-center.x,dy=y-center.y,w=shown.width*this.scale,h=w*layer.image.naturalHeight/layer.image.naturalWidth;
+      const u=.5+(dx*Math.cos(angle)-dy*Math.sin(angle))/w,v=.5+(dx*Math.sin(angle)+dy*Math.cos(angle))/h;
+      if((shown.opacity??1)>.01&&imageHit(layer.mediaRuntime.source,u,v,layer.cutout,layer.drawnFrame||0)&&layer.mediaRuntime.behavior.interact(actorPosition))return true;
+    }return false;
+  }
+  interactNearest(actorPosition){
+    const objects=this.images.filter(l=>l.mediaRuntime?.behavior).sort((a,b)=>a.mediaRuntime.behavior.distance(actorPosition)-b.mediaRuntime.behavior.distance(actorPosition));
+    return objects.some(l=>l.mediaRuntime.behavior.interact(actorPosition));
   }
   resize(width,height){
     this.width=Math.max(1,width);this.height=Math.max(1,height);
@@ -75,17 +90,19 @@ export class FlatWorld {
     ctx.fillStyle=this.pattern;
     ctx.fillRect(-origin.x/textureZoom,-origin.y/textureZoom,w/textureZoom,h/textureZoom);
     ctx.restore();
+    flushBehaviorSignals(this.images.map(layer=>layer.mediaRuntime));
     for(const layer of this.images){
       if(!layer.image)continue;
       const source=layer.mediaRuntime?.update(dt,parallaxPosition)||layer.image;
-      const imageHeight=layer.width*layer.image.naturalHeight/layer.image.naturalWidth;
-      const offset=imageParallaxOffset(layer,parallaxPosition,{height:imageHeight,viewWidth:w/scale,viewHeight:h/scale});
-      const center=this.project({x:layer.x+offset.x,z:layer.z+offset.z}),iw=layer.width*scale,ih=imageHeight*scale;
+      const shown=transformedObject(layer,layer.mediaRuntime?.pose);layer.shown=shown;layer.drawnFrame=frame;
+      const imageHeight=shown.width*layer.image.naturalHeight/layer.image.naturalWidth;
+      const offset=imageParallaxOffset(shown,parallaxPosition,{height:imageHeight,viewWidth:w/scale,viewHeight:h/scale});
+      const center=this.project({x:shown.x+offset.x,z:shown.z+offset.z}),iw=shown.width*scale,ih=imageHeight*scale;
       const cached=layer.cutoutRaster;
       const radius=cached?Math.hypot(cached.canvas.width,cached.canvas.height)*iw/cached.sourceWidth/2:Math.hypot(iw,ih)/2;
       if((cached||!layer.cutout?.enabled)&&(center.x+radius<0||center.x-radius>w||center.y+radius<0||center.y-radius>h))continue;
       const edge=Math.max(.75,scale*.012);
-      ctx.save();ctx.translate(center.x,center.y);ctx.rotate(layer.rotation);
+      ctx.save();ctx.translate(center.x,center.y);ctx.rotate(shown.rotation);ctx.globalAlpha=shown.opacity;layer.drawnCenter=center;
       if(layer.cutout?.enabled){
         const key=imageCutoutFrame(layer.cutout,frame);
         if(!layer.cutoutRaster||layer.cutoutFrame!==key||layer.cutoutSource!==source){layer.cutoutRaster=renderImageCutout(source,layer.cutout,frame);layer.cutoutFrame=key;layer.cutoutSource=source;}

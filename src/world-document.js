@@ -1,3 +1,4 @@
+import {normalizeBehavior} from './object-behavior.js';
 import {normalizeObjectStates} from './world-media-settings.js';
 import { normalizeImageCutout } from './image-cutout.js';
 
@@ -28,6 +29,7 @@ export function validateWorld(input){
       x:number(image.x,'image position',-1000,1000),z:number(image.z,'image position',-1000,1000),
       width:number(image.width,'image size',.02,500),rotation:number(image.rotation??0,'image rotation',-10000,10000),
       ...(image.states===undefined?{}:{states:normalizeObjectStates(image.states)}),
+      ...(image.behavior===undefined?{}:{behavior:normalizeBehavior(image.behavior,normalizeObjectStates(image.states)||[{id:'default'}])}),
       ...(image.parallax===undefined?{}:{parallax:validateParallax(image.parallax,number)}),
       ...(image.cutout===undefined?{}:{cutout:normalizeImageCutout(image.cutout)})};
   });

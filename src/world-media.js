@@ -1,3 +1,4 @@
+import {ObjectBehavior,IDENTITY_POSE} from './object-behavior.js';
 import {keyCanvas} from './chroma-key.js';
 import {objectStates,ObjectStatePlayback,mediaPoster} from './world-media-settings.js';
 
@@ -45,10 +46,15 @@ class VisualSource{
   dispose(){this.disposed=true;this.frames.clear();this.pending.clear();if(this.video){this.video.pause();this.video.removeAttribute('src');this.video.load();}}
 }
 export class WorldObjectMedia{
-  constructor(layer,poster,{onChange}={}){this.onChange=onChange;this.layer=layer;this.poster=poster;this.source=poster;this.clock=new ObjectStatePlayback();this.sources=new Map();}
-  update(dt,position,{previewId=null}={}){
+  constructor(layer,poster,{onChange}={}){this.onChange=onChange;this.layer=layer;this.poster=poster;this.source=poster;this.clock=new ObjectStatePlayback();this.sources=new Map();this.behavior=layer.behavior?.enabled?new ObjectBehavior(layer):null;this.pose=IDENTITY_POSE;}
+  update(dt,position,{previewId=null,previewTime=null}={}){
     const states=objectStates(this.layer),distance=position?Math.hypot(position.x-this.layer.x,position.z-this.layer.z):Infinity;
-    const state=this.clock.update(states,dt,distance,{previewId});
+    let state;
+    if(this.behavior&&!previewId){
+      const previous=states.find(s=>s.id===this.behavior.visualStateId)||states[0],decoded=this.sources.get(previous.id);
+      if(dt>0)this.behavior.update(dt,position,{duration:decoded?.duration,loop:previous.media.loop??true,ready:!!decoded&&decoded.loaded>=0});
+      state=states.find(s=>s.id===this.behavior.visualStateId)||states[0];this.pose=this.behavior.pose;this.clock.time=this.behavior.mediaTime;
+    }else{state=this.clock.update(states,dt,distance,{previewId});if(previewTime!==null)this.clock.time=previewTime;this.pose=IDENTITY_POSE;}
     let source=this.sources.get(state.id);
     if(!source){source=new VisualSource(state.media,mediaPoster(state.media)===this.layer.src?this.poster:null,this.onChange);this.sources.set(state.id,source);}
     this.state=state;this.source=source.update(this.clock.frame(state.media,source.duration))||this.poster;

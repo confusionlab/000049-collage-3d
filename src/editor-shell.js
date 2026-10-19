@@ -8,9 +8,9 @@ function command(key,value){const delivery={id:++commandSequence,command:value};
 function updateStatus(){
  const state=states.get(active);status.textContent=state?.error?'Save failed':state?.saving?'Saving…':state?.dirty?'Unsaved changes':'';
  status.dataset.state=state?.error?'error':state?.dirty?'dirty':'';
- play.textContent=starting?'Starting…':playing?'■ Stop':'▶ Play';play.disabled=starting;play.setAttribute('aria-pressed',String(playing));
- document.querySelector('#tab-editor').setAttribute('aria-selected',String(active!=='motions'));
- document.querySelector('#tab-motions').setAttribute('aria-selected',String(active==='motions'));
+ play.textContent=starting?'Starting…':playing?'■ Stop':'▶ Play';play.disabled=starting;play.setAttribute('data-active',String(playing));
+ document.querySelector('#tab-editor').setAttribute('data-selected',String(active!=='motions'));
+ document.querySelector('#tab-motions').setAttribute('data-selected',String(active==='motions'));
 }
 function select(key,{history=true}={}){
  if(!paths[key])key='world';active=key;

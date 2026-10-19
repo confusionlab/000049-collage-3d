@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+let page;
+try {
+ page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ let saved={version:1,images:[{id:'object',name:'Paper study',src:'/images/park-collage-landscape.png',x:0,z:0,width:2,rotation:0}],attention:[],spawn:{x:0,z:2}};
+ await page.route('**/api/world',async route=>{if(route.request().method()==='PUT')saved=route.request().postDataJSON();await route.fulfill({json:saved});});
+ await page.goto('http://127.0.0.1:5173/');const editor=page.frameLocator('#panel-world iframe');
+ const persist=()=>page.waitForTimeout(750),fill=async(id,value)=>{await editor.locator('#'+id).fill(String(value));await editor.locator('#'+id).press('Tab');};
+ await editor.locator('#world-tab-layers').click();await editor.locator('#layers .layer').first().click();await editor.locator('#world-tab-attrib').click();await editor.locator('#behavior-edit').click();
+ assert.equal(await editor.locator('.animation-empty').isVisible(),true);
+ await editor.locator('#animation-picker').click();await editor.locator('.picker-pencil').first().click();await editor.locator('.picker-rename').fill('Idle');await editor.locator('.picker-rename').press('Enter');await page.keyboard.press('Escape');
+ await editor.locator('#animation-new').click();await editor.locator('.picker-rename').fill('Lift');await editor.locator('.picker-rename').press('Enter');await page.keyboard.press('Escape');
+ await editor.locator('#animation-set-end').click();await fill('image-x',2);await persist();
+ assert.equal(await editor.locator('.animation-empty').isVisible(),false);const lift=saved.images[0].behavior.states.find(s=>s.name==='Lift');
+ await editor.locator('#behavior-scrub').evaluate(input=>{input.value='.5';input.dispatchEvent(new Event('input'));});
+ await fill('key-x',1.5);await persist();const clip=saved.images[0].behavior.clips.find(c=>c.id===lift.clip);
+ assert.equal(clip.keys.length,3);assert.equal(clip.keys[1].t,.5);assert.equal(clip.keys[1].x,1.5);assert.equal(clip.keys.at(-1).x,2,'Editing a pose at the playhead must preserve the endpoint');
+ await editor.locator('#animation-machine').click();await editor.locator('#animation-clips').click();assert.equal(await editor.locator('#behavior-scrub').inputValue(),'0.5');await editor.locator('#animation-machine').click();
+ const idle=saved.images[0].behavior.states.find(s=>s.name==='Idle');await editor.locator(`[data-state="${idle.id}"] .machine-node-heading`).click();
+ await editor.locator('#machine-connect').click();await editor.locator('.editor-context-menu').getByText('Lift',{exact:true}).click();await editor.locator('#machine-when').selectOption('trigger');await persist();
+ const rule=saved.images[0].behavior.transitions[0],trigger=saved.images[0].behavior.parameters.find(p=>p.id===rule.conditions[0].parameter);
+ assert.equal(trigger.name,'Play Lift');assert.equal(rule.exitTime,null);assert.equal(trigger.type,'trigger');assert.match(await editor.locator('#machine-rule-summary').innerText(),/On Play Lift/);
+ await editor.locator('.trigger-rename').click();await editor.locator('.machine-condition input:not([hidden])').fill('Go');await editor.locator('.machine-condition input:not([hidden])').press('Enter');await persist();assert.equal(saved.images[0].behavior.parameters.find(p=>p.id===trigger.id).name,'Go');
+ assert.equal(await editor.locator('#machine-transition-offset').isVisible(),false);assert.equal(await editor.locator('#object-appearance').isVisible(),true);
+ await page.screenshot({path:'/tmp/collage-workflow-transition.png'});
+ await editor.locator('#machine-play').click();assert.equal(await editor.locator('#machine-variable-mode').inputValue(),'live');await editor.locator(`button[data-parameter="${trigger.id}"]`).click();await page.waitForTimeout(1150);
+ assert.match(await editor.locator('#machine-status').innerText(),/Lift/);assert.equal(await editor.locator('#image-x').inputValue(),'2');await page.screenshot({path:'/tmp/collage-workflow-testing.png'});
+ await editor.locator('#machine-play').click();await editor.locator('#machine-reset').click();await page.waitForTimeout(80);assert.equal(await editor.locator('#image-x').inputValue(),'0');
+ await editor.locator('#animation-dock-close').click();await editor.locator('#behavior-edit').click();assert.equal(await editor.locator('#animation-machine').getAttribute('data-active'),'true','Reopen the last used view');
+ assert.deepEqual(errors,[]);console.log('PASS: fresh authoring, guided pose, key at playhead, remembered navigation, connect without dragging, automatic trigger setup, test inputs, rendered playback and reset.');
+} catch(error) {await page?.screenshot({path:'/tmp/collage-workflow-failure.png'}).catch(()=>{});throw error;} finally {await browser.close();}

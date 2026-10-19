@@ -1,3 +1,5 @@
+import {transformedObject,flushBehaviorSignals} from './object-behavior.js';
+import {imageHit} from './image-hit-test.js';
 import * as THREE from 'three';
 import {WorldObjectMedia} from './world-media.js';
 import {imageParallaxOffset} from './image-parallax.js';
@@ -50,7 +52,7 @@ export async function createPaperWorld(scene){
   floor.name='Seamless paper ground';floor.rotation.x=-Math.PI/2;floor.position.y=-.012;
   floor.receiveShadow=true;root.add(floor);
   const picture=new THREE.Group();picture.name='World photographs';root.add(picture);
-  let layers=[],loadVersion=0;
+  let layers=[],loadVersion=0,savedDocument=null;
   const disposeLayers=()=>{for(const layer of layers){layer.mediaRuntime?.dispose();layer.mesh.geometry.dispose();layer.mesh.material.dispose();layer.texture.dispose();}layers=[];picture.clear();};
   function updateLayer(layer,frame,source=layer.image){
     const settings=layer.data.cutout,key=imageCutoutFrame(settings,frame);
@@ -59,26 +61,28 @@ export async function createPaperWorld(scene){
     if((cut?.canvas||source)!==layer.canvas){
       layer.canvas=cut?.canvas||source;layer.texture.image=layer.canvas;layer.texture.needsUpdate=true;
     }
-    const width=layer.data.width,height=width*layer.image.naturalHeight/layer.image.naturalWidth;
+    const shown=transformedObject(layer.data,layer.mediaRuntime?.pose);
+    const width=shown.width,height=width*layer.image.naturalHeight/layer.image.naturalWidth;
     const padding=cut?cut.padding/cut.sourceWidth*width:0;
     layer.mesh.scale.set(width+padding*2,height+(cut?cut.padding/cut.sourceHeight*height*2:0),1);
     layer.mesh.position.set(layer.data.x,height/2,layer.data.z);
-    layer.mesh.rotation.z=-layer.data.rotation;
+    layer.mesh.rotation.z=-shown.rotation;layer.mesh.material.opacity=shown.opacity;
   }
-  async function setDocument(input){
+  async function setDocument(input,{reset=false}={}){
+    if(!reset&&savedDocument&&JSON.stringify(input)===JSON.stringify(savedDocument))return;
     const document=validateWorld(input),version=++loadVersion;
     const loaded=await Promise.all(document.images.map(async data=>{
       const image=new Image();try{await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=data.src;});}catch{return null;}
       return {data,image};
     }));
     if(version!==loadVersion)return;
-    disposeLayers();
+    disposeLayers();savedDocument=document;
     for(const value of loaded){
       if(!value)continue;
       const texture=new THREE.Texture(value.image);texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;
       const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.01,side:THREE.DoubleSide,toneMapped:false}));
       mesh.renderOrder=layers.length;const layer={...value,texture,mesh,canvas:undefined};
-      if(value.data.states)layer.mediaRuntime=new WorldObjectMedia(value.data,value.image);
+      if(value.data.states||value.data.behavior?.enabled)layer.mediaRuntime=new WorldObjectMedia(value.data,value.image);
       layers.push(layer);picture.add(mesh);updateLayer(layer,0);
     }
   }
@@ -89,15 +93,19 @@ export async function createPaperWorld(scene){
   scene.add(root);
   return {
     root,floor,picture,shadow,setDocument,
+    animationControllers(){return layers.filter(l=>l.mediaRuntime?.behavior).map(l=>({id:l.data.id,name:l.data.name,behavior:l.mediaRuntime.behavior}));},
+    interactNearest(position){return [...layers].filter(l=>l.mediaRuntime?.behavior).sort((a,b)=>a.mediaRuntime.behavior.distance(position)-b.mediaRuntime.behavior.distance(position)).some(l=>l.mediaRuntime.behavior.interact(position));},
+    interactRay(raycaster,position){for(const hit of raycaster.intersectObjects(picture.children)){const layer=layers.find(l=>l.mesh===hit.object);if(layer?.mediaRuntime?.behavior&&layer.mesh.material.opacity>.01&&hit.uv&&imageHit(layer.canvas,hit.uv.x,1-hit.uv.y)&&layer.mediaRuntime.behavior.interact(position))return true;}return false;},
     update(position,dt,frame=0,parallaxPosition=position,camera=null){
       const viewHeight=camera?.isPerspectiveCamera?2*camera.position.distanceTo(parallaxPosition||root.position)*Math.tan(THREE.MathUtils.degToRad(camera.fov)*.5)/camera.zoom:0;
+      flushBehaviorSignals(layers.map(layer=>layer.mediaRuntime));
       for(const layer of layers){
         const source=layer.mediaRuntime?.update(dt,parallaxPosition)||layer.image;
         if(layer.data.cutout?.enabled||layer.mediaRuntime)updateLayer(layer,frame,source);
-        const height=layer.data.width*layer.image.naturalHeight/layer.image.naturalWidth;
-        const offset=imageParallaxOffset(layer.data,parallaxPosition,{height,viewWidth:viewHeight*(camera?.aspect||1),viewHeight});
+        const shown=transformedObject(layer.data,layer.mediaRuntime?.pose),height=shown.width*layer.image.naturalHeight/layer.image.naturalWidth;
+        const offset=imageParallaxOffset(shown,parallaxPosition,{height,viewWidth:viewHeight*(camera?.aspect||1),viewHeight});
         // In the perspective test, vertical parallax lifts the upright photograph.
-        layer.mesh.position.set(layer.data.x+offset.x,height/2-offset.z,layer.data.z);
+        layer.mesh.position.set(shown.x+offset.x,height/2-offset.z,shown.z);
       }
       // Position is the character's world-space ground/root location. No lag:
       // contact stays attached even when the photograph holds between captures.
