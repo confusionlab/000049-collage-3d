@@ -1,0 +1,6 @@
+import {createServer} from 'vite';import {worldStoragePlugin} from '../scripts/world-storage.mjs';import {settingsStoragePlugin} from '../scripts/settings-storage.mjs';import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';import path from 'node:path';import {mediaSources} from '../src/world-media-settings.js';
+const root='/var/folders/t5/h8whl1_d2v5bvn7ts_4spv0m0000gn/T/collage-cutout-browser-OHIiVz';
+const source=JSON.parse(await readFile('public/worlds/default.json','utf8')),crow=source.images.find(i=>i.id==='flying-crow-demo');
+for(const src of mediaSources(crow)){await mkdir(path.dirname(root+'/public'+src),{recursive:true});await copyFile('public'+src,root+'/public'+src);}
+const file=root+'/public/worlds/default.json',doc=JSON.parse(await readFile(file,'utf8'));doc.images=doc.images.filter(i=>i.id!=='flying-crow-demo');doc.images.push({...crow,x:0,z:-1,width:3});doc.spawn={x:0,z:1};await writeFile(file,JSON.stringify(doc));
+const server=await createServer({configFile:false,root:process.cwd(),plugins:[worldStoragePlugin({root}),settingsStoragePlugin({root})],server:{host:'127.0.0.1',port:5197,strictPort:true,watch:{ignored:['**/artifacts/**']}}});await server.listen();console.log('QA ready');

@@ -1,0 +1,29 @@
+<!doctype html><html><body><pre id="result">Testing imports and playback…</pre><script type="module">
+import {importVideo,importSequence} from '/src/world-media-import.js';
+import {WorldObjectMedia} from '/src/world-media.js';
+import {saveWorld} from '/src/world-document.js';
+const out=document.querySelector('#result');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const image=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});
+const file=async(url,name,type)=>new File([await (await fetch(url)).blob()],name,{type});
+const ready=async(predicate)=>{for(let i=0;i<200;i++){if(predicate())return;await wait(20);}throw Error('Decoder did not produce the expected frame');};
+try{
+ const video=await importVideo(await file('/artifacts/media-test.mp4','clip.mp4','video/mp4'));
+ const sequence=await importSequence(await Promise.all([3,1,2].map(i=>file(`/artifacts/media-frame-${i}.png`,`frame${i}.png`,'image/png'))));
+ sequence.fps=2;video.fps=6;
+ const states=media=>[{id:'default',name:'Still',media:{type:'image',src:sequence.frames[0]},trigger:{type:'default'}},{id:'near',name:'Near',media,trigger:{type:'proximity',radius:5}}];
+ const layer={id:'clip',name:'Video object',src:sequence.frames[0],x:-2,z:-1,width:3,rotation:0,states:states(video)};
+ const poster=await image(layer.src),runtime=new WorldObjectMedia(layer,poster),inside={x:-2,z:-1};
+ runtime.update(0,{x:100,z:100});if(runtime.state.id!=='default')throw Error('Default state missing');
+ runtime.update(0,inside);await ready(()=>runtime.sources.get('near')?.loaded===0);
+ runtime.update(.5,inside);await ready(()=>runtime.sources.get('near')?.loaded===3);
+ runtime.update(0,{x:100,z:100});if(runtime.state.id!=='default')throw Error('Proximity exit failed');
+ runtime.update(0,inside);await ready(()=>runtime.sources.get('near')?.loaded===0);runtime.dispose();
+ const seqLayer={...layer,id:'seq',name:'Sequence object',x:2,states:states(sequence)},seq=new WorldObjectMedia(seqLayer,poster);
+ seq.update(0,{x:2,z:-1});await ready(()=>seq.sources.get('near')?.loaded===0);seq.update(.5,{x:2,z:-1});await ready(()=>seq.sources.get('near')?.loaded===1);seq.update(0,{x:2,z:-1});
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=1;canvas.getContext('2d').drawImage(seq.source,0,0,1,1);const rgba=canvas.getContext('2d').getImageData(0,0,1,1).data;
+ if(rgba[1]<100||rgba[0]>80)throw Error('Sequence filename order is wrong');seq.dispose();
+ await saveWorld({version:1,images:[layer,seqLayer],spawn:{x:0,z:1.5},attention:[]});
+ out.textContent='PASS: MP4 import and poster, naturally sorted sequence import, sampled video frames, loop clock, proximity entry/exit/reentry, sequence decoding and durable modular states.';
+}catch(error){out.textContent='FAIL: '+error.stack;}
+</script></body></html>

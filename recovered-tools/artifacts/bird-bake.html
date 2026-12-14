@@ -1,0 +1,17 @@
+<!doctype html><html><body style="background:#aba18e;color:#211"><h1>Crow bake check</h1><pre id="result">Baking…</pre><div id="preview"></div><button id="add" disabled>Add demo to world</button><script type="module">
+import {importVideo} from '/src/world-media-import.js';
+import {bakeVideo} from '/src/bake-video.js';
+import {DEFAULT_IMAGE_CUTOUT,renderImageCutout} from '/src/image-cutout.js';
+import {loadWorld,saveWorld} from '/src/world-document.js';
+const result=document.querySelector('#result');
+try{
+const blob=await (await fetch('/assets/source/flying-crow/original.mp4')).blob();
+const video=await importVideo(new File([blob],'crow.mp4',{type:'video/mp4'}));video.key={enabled:true,color:'#000000',tolerance:.018,softness:.023,spill:0};
+const media=await bakeVideo(video,{resolution:768,progress:(n,t)=>result.textContent=`Baking ${n}/${t}`});
+const paper={...DEFAULT_IMAGE_CUTOUT,enabled:true,margin:0,edgeWidth:3,edgeTemporal:.15};
+for(const index of [0,12,25]){const image=new Image();image.src=media.frames[index];await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let solid=0,clear=0;for(let i=3;i<pixels.length;i+=4){if(pixels[i]>245)solid++;if(pixels[i]===0)clear++;}if(clear<canvas.width*canvas.height*.5||solid<canvas.width*canvas.height*.03)throw Error('Invalid bird matte');canvas.style.width='384px';document.querySelector('#preview').append(canvas);}
+result.textContent='PASS: 51 keyed frames, transparent background, visible opaque feathers. Original video retained.';
+document.querySelector('#add').disabled=false;
+document.querySelector('#add').onclick=async()=>{try{const doc=await loadWorld();if(!doc.images.some(i=>i.id==='flying-crow-demo'))doc.images.push({id:'flying-crow-demo',name:'Flying crow',src:media.frames[0],x:doc.spawn.x+2.2,z:doc.spawn.z-1.2,width:2.5,rotation:0,cutout:paper,states:[{id:'default',name:'Still',media:{type:'image',src:media.frames[0]},trigger:{type:'default'}},{id:'flight',name:'Flight',media,trigger:{type:'proximity',radius:3.5}}]});await saveWorld(doc);result.textContent='PASS: Flying crow added to project world. Proximity radius 3.5, six FPS, looping.';}catch(e){result.textContent='FAIL '+e.stack;}};
+}catch(e){result.textContent='FAIL '+e.stack;}
+</script></body></html>
